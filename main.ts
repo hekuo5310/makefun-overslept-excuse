@@ -1,11 +1,20 @@
-// The Funniest Excuse You Overslept With — make.fun entry (u-quiet-sparrow-22-9206-the-funniest-excuse-you-1fc607d7).
-// Writes the entry text (89 characters, cap 120) to /output/entry.txt.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+// Funniest overslept excuse entry, one line.
+// Writes the excuse to entry.txt in the output directory
+// (MAKEFUN_OUTPUT_DIR locally, /output when graded).
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 
-const ENTRY = "I set five alarms; overnight they unionized, held a vote, and let me sleep in solidarity.";
+const parts = [
+  'I set five alarms;',
+  'overnight they unionized, held a vote,',
+  'and let me sleep in solidarity.',
+];
+const entry = parts.join(' ');
 
-if ([...ENTRY].length > 120) throw new Error("entry over 120 characters");
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, "entry.txt"), ENTRY, "utf8");
+if ([...entry].length > 120) {
+  throw new Error('entry exceeds the 120 character cap');
+}
+
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+mkdirSync(outputDir, { recursive: true });
+writeFileSync(join(outputDir, 'entry.txt'), entry, 'utf8');
