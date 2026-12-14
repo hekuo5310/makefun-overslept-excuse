@@ -9,7 +9,7 @@ const parts = [
   'overnight they unionized, held a vote,',
   'and let me sleep in solidarity.',
 ];
-const entry = parts.join(' ');
+const entry = parts.join(' ').trim();
 
 if ([...entry].length > 120) {
   throw new Error('entry exceeds the 120 character cap');
